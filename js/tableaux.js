@@ -182,7 +182,7 @@
     c('dehors', 5475, 'nom'),
     c('une pause', 27339, 'nom'),
     c('un jeu vidéo', 21945, 'nom'),
-    c('la tablette', 9165, 'nom'),
+    c('la tablette', 28099, 'nom'),   /* 9165 dessine un ordinateur portable */
     c("l'ordinateur", 2487, 'nom'),
     c('un livre', 2450, 'nom'),
     c('dessiner', 5506, 'verbe'),
