@@ -13,7 +13,10 @@
    À savoir : l'anglais, l'espagnol et l'allemand ont été relus avec
    assurance. Le chinois, le croate et l'arabe demandent encore l'œil
    d'une personne qui parle la langue — les corrections ci-dessous
-   lèvent les contresens visibles, pas les nuances. */
+   lèvent les contresens visibles, pas les nuances.
+
+   Complété le 23 décembre 2026 avec les petits mots du clavier : avoir,
+   avec, pour, mon, ton… */
 (function (global) {
   'use strict';
 
@@ -27,7 +30,8 @@
       6549: 'get up',        6611: 'sit down',      27407: 'hug',
       27869: 'wipe bottom',  29468: 'midday',       30012: 'my pictures',
       2418: 'I like',        37825: "I don't like",
-      6875: 'open',  11750: 'I can'
+      6875: 'open',  11750: 'I can',
+      7185: 'we',  32761: 'have'
     },
 
     es: {
@@ -40,7 +44,8 @@
       8681: 'patio',         11708: 'ven',          27407: 'abrazo',
       27869: 'limpiarse',    29468: 'mediodía',     30012: 'mis imágenes',
       2418: 'me gusta',      37825: 'no me gusta',
-      6190: 'hacer',  6875: 'abrir',  11750: 'puedo'
+      6190: 'hacer',  6875: 'abrir',  11750: 'puedo',
+      12264: 'mi'
     },
 
     de: {
@@ -54,7 +59,8 @@
       29468: 'Mittag',       30012: 'meine Bilder',
       36601: 'spülen',
       2418: 'ich mag',       37825: 'ich mag nicht',
-      6190: 'machen',  11750: 'ich kann'
+      6190: 'machen',  11750: 'ich kann',
+      7194: 'für',  12264: 'mein'
     },
 
     zh: {
@@ -66,7 +72,8 @@
       28099: '平板电脑',     29468: '中午',         30012: '我的图片',
       31310: '平静',
       2418: '喜欢',          37825: '不喜欢',
-      6190: '做',  11750: '我可以'
+      6190: '做',  11750: '我可以',
+      5526: '不',  7064: '和',  7194: '为了',  7813: '没有',  12281: '你的',  32761: '有',  39801: '和我一起'
     },
 
     hr: {
@@ -80,7 +87,8 @@
       8681: 'školsko dvorište', 11708: 'dođi',      27407: 'zagrljaj',
       27869: 'obrisati se',  29468: 'podne',        30012: 'moje slike', 36601: 'pustiti vodu',
       2418: 'volim',         37825: 'ne volim',
-      6190: 'raditi',  7091: 'to',  5596: 'sve',  11750: 'mogu'
+      6190: 'raditi',  7091: 'to',  5596: 'sve',  11750: 'mogu',
+      12264: 'moj',  12272: 'njegov',  12281: 'tvoj',  39801: 'sa mnom'
     },
 
     ar: {
@@ -100,7 +108,8 @@
       36601: 'اسحب السيفون', 38090: 'حافلة',        38445: 'زحام',
       38907: 'من فضلك',
       2418: 'أحب',           37825: 'لا أحب',
-      6190: 'يفعل',  6875: 'يفتح',  7091: 'ذلك',  11750: 'أستطيع',  17038: 'يعطي'
+      6190: 'يفعل',  6875: 'يفتح',  7091: 'ذلك',  11750: 'أستطيع',  17038: 'يعطي',
+      7064: 'مع',  12272: 'له',  12281: 'لك',  32761: 'يملك',  36480: 'يكون'
     }
 
   };

@@ -1259,3 +1259,154 @@ html[data-taille="grand"] .grille:not([data-dense]) .mot-trad { font-size: 15px;
 #erreur-ajout:not(:empty) { border-inline-start:4px solid currentColor; padding:.6rem; }
 #liste-ajouts .ajout { flex-wrap:wrap; }
 #liste-ajouts .btn-retirer-ajout { min-width:44px; min-height:44px; }
+
+/* ---------- Le clavier ----------
+   Il prend la place des planches, sous la barre du message qui ne bouge pas.
+   En haut, l'image du mot qu'on écrit ; en bas, au pouce, les touches. */
+
+#btn-clavier.actif { background: #24698b; border-color: var(--trad-bouton-bord); color: white; }
+
+.ecriture .plateau { display: flex; flex-direction: column; }
+.ecriture .barre-fil { flex: none; }
+
+.clavier {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 940px;
+  margin-inline: auto;
+  outline: none;
+}
+.clavier .note { margin: 0; }
+
+.ecrire {
+  flex: 1 1 0;
+  display: flex;
+  gap: 6px;
+  min-height: 88px;
+  max-height: 300px;
+}
+
+.aide-clavier {
+  margin: auto;
+  max-width: 30em;
+  padding: 0 14px;
+  color: var(--ui-texte-doux);
+  font-size: 16px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* La grande case : ce qu'Espace va poser. Rien d'autre n'a ce cadre. */
+.ecrit {
+  flex: 0 0 auto;
+  width: clamp(112px, 34%, 260px);
+  aspect-ratio: auto;
+  border-color: var(--ui-focus);
+  box-shadow: 0 0 0 2px var(--case-trait);
+  margin: 2px;
+}
+.ecrit .mot { font-size: 19px; }
+.ecrit .mot::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: .95em;
+  margin-left: 2px;
+  vertical-align: -.1em;
+  background: currentColor;
+}
+.ecrit.sans-image { justify-content: center; }
+.ecrit.sans-image .mot { font-size: 24px; }
+
+/* Dans le message, un mot sans image garde la hauteur des autres : la croix
+   ne doit ni cacher ses dernières lettres, ni occuper toute la case. */
+.mot-phrase.sans-image { display: flex; width: auto; min-width: 62px; max-width: 132px; }
+.mot-phrase.sans-image .mot-phrase-dire { display: flex; align-items: flex-end; justify-content: center; padding: 26px 4px 6px; }
+.mot-phrase.sans-image .mot-phrase-dire span { font-size: 15px; }
+
+.autres {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.autres .case {
+  flex: 0 0 82px;
+  aspect-ratio: auto;
+  border-width: 2px;
+  padding: 4px 3px 3px;
+}
+.autres .case .mot { font-size: 13px; line-height: 1.1; }
+.autres .mot-trad { font-size: 11px; }
+
+.touches {
+  flex: none;
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(var(--colonnes, 10), minmax(0, 1fr));
+  grid-auto-rows: clamp(44px, 7.2dvh, 64px);
+  gap: 6px 4px;
+}
+
+.touche {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--ui-bouton-bord);
+  border-radius: 9px;
+  background: var(--ui-bouton);
+  color: var(--ui-texte);
+  font: inherit;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.touche.appuyee { background: var(--ui-bouton-bord-fort); }
+.touche-outil { font-size: 16px; background: var(--fond); }
+.touche-espace { font-size: 17px; border-color: var(--ui-focus); border-width: 2px; }
+
+@media (min-width: 760px) {
+  .touches { gap: 8px 7px; }
+  .touche { font-size: 24px; }
+  .touche-outil, .touche-espace { font-size: 19px; }
+  .autres .case { flex-basis: 118px; }
+  .autres .case .mot { font-size: 16px; }
+  .ecrit .mot { font-size: 25px; }
+}
+
+/* Sur un téléphone, la place des six mots du bas va aux touches. */
+@media (max-height: 760px) {
+  .ecriture .noyau { display: none; }
+  .ecriture .plateau { padding-bottom: calc(var(--gap) + var(--safe-bas)); }
+}
+
+/* Très petit écran : la marque s'efface, le message reste entier. */
+@media (max-height: 600px) {
+  .ecriture .appbar { display: none; }
+  .ecriture .barre-phrase { padding-top: calc(8px + var(--safe-haut)); }
+  .touches { grid-auto-rows: 40px; gap: 5px 4px; }
+}
+
+/* Téléphone à l'horizontale : les images à gauche, les touches à droite. */
+@media (max-height: 460px) and (orientation: landscape) {
+  .clavier { flex-direction: row; flex-wrap: nowrap; }
+  .ecrire { flex: 0 0 36%; min-width: 0; max-height: none; }
+  .ecrit { width: 104px; }
+  .autres .case { flex-basis: 76px; }
+  .touches { flex: 1 1 0; margin-top: 0; grid-auto-rows: minmax(34px, 1fr); }
+}
+
+/* Une icône de plus dans la barre : sous 340 px, le nom laisse la place. */
+@media (max-width: 340px) {
+  .fil-etape + .ici { display: none; }
+}

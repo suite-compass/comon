@@ -46,6 +46,35 @@ maintenant sur toute la page. **Le zoom à deux doigts reste disponible** :
 c'est lui qui sert à grossir les images, et seul le double-tape est retiré.
 La même règle est dans les cinq applications.
 
+## Écrire au clavier
+
+Appuie sur le bouton **clavier**, à côté de la loupe. Un clavier prend la place
+des images ; la barre du message, elle, ne bouge pas.
+
+Écris un mot : son image apparaît dans la grande case. **Espace** l'ajoute au
+message, et tu peux écrire le mot suivant.
+
+- **Espace ajoute toujours ce que montre la grande case.** À côté, d'autres
+  images sont proposées : le même mot avec un autre dessin, ou des mots qui
+  commencent pareil. Touche celle que tu veux.
+- **Pas besoin d'accents ni d'orthographe parfaite.** « ecole » trouve
+  « école », « bato » propose « bateau ».
+- Un mot sans image, un prénom par exemple, est ajouté tel quel et sera lu.
+- « pomme de terre » ou « au revoir » deviennent une seule image.
+- **Dire**, **Montrer** et la traduction prennent aussi le mot en cours, même
+  sans Espace. **Retirer** efface d'abord le mot en cours.
+- La touche **123 é** donne les chiffres et les accents. Sur un ordinateur, le
+  vrai clavier marche aussi.
+- Le même bouton referme le clavier et ramène à la planche d'avant.
+
+Dans **Réglages › Affichage et confort**, les lettres peuvent être rangées comme
+sur un ordinateur (AZERTY) ou dans l'ordre de l'alphabet, avec des touches plus
+larges.
+
+La liste des mots est dans l'application : **ce que tu écris n'est pas envoyé
+pour trouver l'image**. Seul le dessin est demandé à ARASAAC. Les règles
+habituelles valent pour les voix en ligne, voir **Vie privée**.
+
 ## Réglages
 
 La roue dentée ouvre trois rubriques repliables, comme dans Time'On.
@@ -87,6 +116,10 @@ quand tu modifies la phrase.
 
 Tu peux aussi faire écrire le mot étranger **sous** le mot français sur chaque picto.
 Les deux restent affichés : tu lis ta langue, l'adulte qui t'accompagne lit le français.
+
+Cela marche aussi pour les phrases écrites au clavier. La traduction se fait
+image par image : elle donne les mots clés, pas une phrase bien conjuguée. Un
+mot sans image reste en français.
 
 Il n'y a **aucun traducteur en ligne** là-dedans. ARASAAC nomme déjà chaque dessin dans
 chaque langue. Com'On demande le nom du même dessin, sans transmettre la
@@ -185,6 +218,10 @@ Pour trouver le numéro d'un pictogramme : chercher le mot sur
 | `js/traduction.js` | la deuxième langue : liste des langues, mots traduits, cache |
 | `js/perso.js` | les ajouts personnels : pictogrammes et photos, rangés sur l'appareil |
 | `js/tableaux.js` | **le vocabulaire et son arborescence** |
+| `js/corrections.js` | les traductions corrigées à la main |
+| `js/clavier.js` | le clavier : les touches et l'affichage |
+| `js/mots.js` | trouver le bon dessin pour un mot écrit |
+| `js/mots-fr.js` | la liste des mots français d'ARASAAC, chargée quand on ouvre le clavier |
 | `js/app.js` | l'assemblage |
 
 ## Pictogrammes
@@ -218,8 +255,9 @@ redistribuer, sans rien demander ni rien devoir ; en contrepartie il est fourni
 sans garantie.
 
 Com'On n'embarque **aucune bibliothèque tierce** : tout le code de ce dépôt est
-couvert par cette licence, sans exception.
+couvert par cette licence, à une exception près : `js/mots-fr.js`. Cette liste
+de mots vient d'ARASAAC et reste sous **CC BY-NC-SA**.
 
-Les pictogrammes, eux, ne le sont pas. Ils restent sous **CC BY-NC-SA** — voir
-la section [Pictogrammes](#pictogrammes) ci-dessus. L'application n'en contient
-aucun : elle les télécharge au moment où elle les affiche.
+Les pictogrammes aussi restent sous **CC BY-NC-SA** — voir la section
+[Pictogrammes](#pictogrammes) ci-dessus. L'application n'en contient aucun :
+elle les télécharge au moment où elle les affiche.

@@ -6,7 +6,8 @@
    3. un noyau de mots, en bas, qui ne change jamais.
 
    S'y ajoutent la deuxième langue (dire la même chose à quelqu'un qui ne
-   parle pas français) et le tableau « mes images » (pictogrammes cherchés et photos). */
+   parle pas français), le tableau « mes images » (pictogrammes cherchés et photos)
+   et le clavier (clavier.js), qui prend la place du tableau quand on écrit. */
 (function () {
   'use strict';
 
@@ -18,7 +19,7 @@
   var elFil    = $('fil');
   var elNoyau  = $('noyau');
 
-  var phrase = [];                 // [{mot, picto, src}]
+  var phrase = [];                 // [{mot, picto, src, type}] + tape, muet : voir clavier.js
   var pile = [];                   // chemin : [{titre, cases, perso}]
   var direAuToucher = true;
 
@@ -163,8 +164,22 @@
   }
 
   function ajouterAuMessage(donnee) {
-    phrase.push({ mot: donnee.mot, picto: donnee.picto || null, src: imageDe(donnee) });
+    phrase.push({
+      mot: donnee.mot, picto: donnee.picto || null, src: imageDe(donnee),
+      type: donnee.type,
+      tape: !!donnee.tape,             // écrit au clavier
+      muet: !!donnee.muet              // article : à ne pas traduire
+    });
     dessinerPhrase();
+  }
+
+  /* Un mot écrit au clavier. `remplace` dit combien de mots déjà posés il
+     réunit : « pomme » « de » + « terre » devient une seule image. */
+  function poserEcrit(r, muette) {
+    if (r.remplace) phrase.splice(-r.remplace);
+    r.tape = true;
+    ajouterAuMessage(r);
+    if (direAuToucher && !muette) Voix.dire(r.mot);
   }
 
   /* ============ La phrase en cours ============ */
@@ -178,7 +193,7 @@
          qui l'enlève. Un bouton ne peut pas en contenir un autre, d'où le
          bloc qui les entoure. */
       var bloc = document.createElement('div');
-      bloc.className = 'mot-phrase';
+      bloc.className = 'mot-phrase' + (m.src ? '' : ' sans-image');
       bloc.setAttribute('role', 'listitem');
 
       var dire = document.createElement('button');
@@ -232,17 +247,25 @@
     }
 
 
-    var vide = phrase.length === 0;
+    majActions();
+    cacherBandeau();   // la traduction précédente ne correspond plus à la phrase
+  }
+
+  // Un mot en train de s'écrire compte déjà : on peut le dire sans faire Espace.
+  function rienADire() { return phrase.length === 0 && !Clavier.enCours(); }
+
+  function majActions() {
+    var vide = rienADire();
     $('btn-dire').disabled = vide;
     $('btn-montrer').disabled = vide;
     $('btn-retirer').disabled = vide;
     $('btn-vider').disabled = vide;
     majBoutonTraduire();
-    cacherBandeau();   // la traduction précédente ne correspond plus à la phrase
   }
 
   // Montrer est toujours disponible, même sans moteur de synthèse.
   function montrerMessage() {
+    Clavier.valider(true);
     if (!phrase.length || $('montrer').open) return;
     Voix.taire();
     $('message-grand').textContent = texteDuMessage();
@@ -262,7 +285,7 @@
     if (!code) { b.hidden = true; return; }
     var inf = Traduction.infos();
     b.hidden = false;
-    b.disabled = phrase.length === 0;
+    b.disabled = rienADire();
     $('lbl-traduire').textContent = code.toUpperCase();
     b.setAttribute('aria-label', 'Dire le message en ' + (inf ? inf.fr : code));
   }
@@ -285,11 +308,30 @@
 
   function cacherBandeau() { $('bandeau-trad').hidden = true; }
 
+  /* « je veux » est une seule image sur l'accueil, et sa traduction porte
+     donc déjà le sujet : « I want ». Mais dans les mots de base et au clavier,
+     « je » et « veux » sont deux images, et l'on obtenait « I I want ». On
+     retire le sujet du second quand le mot français ne le contient pas et
+     qu'une personne est nommée juste avant. */
+  var SUJET = { en: /^I (?=\S)/i, de: /^ich (?=\S)/i, zh: /^我(?=.)/ };
+
+  // le mot d'avant, sans compter les articles et les « ne »
+  function motAvant(i) {
+    while (i > 0) if (!phrase[--i].muet) return phrase[i];
+    return null;
+  }
+
+  function sansSujetDouble(traduit, m, avant, code) {
+    if (!SUJET[code] || !avant || avant.type !== 'personne' || /^j(e |')/i.test(m.mot)) return traduit;
+    return traduit.replace(SUJET[code], '');
+  }
+
   /* Traduit le message mot à mot — c'est-à-dire pictogramme par
      pictogramme — puis l'affiche en grand et le dit, si une voix de
      cette langue existe sur l'appareil. */
   async function direTraduit() {
     var code = Traduction.courante();
+    if (code) Clavier.valider(true);
     if (!code || !phrase.length) return;
     var inf = Traduction.infos();
 
@@ -314,10 +356,12 @@
     }
 
     // un mot sans traduction reste en français plutôt que de disparaître
-    var mots = phrase.map(function (m) {
-      return (m.picto && Traduction.mot(m.picto)) || m.mot;
+    var mots = phrase.map(function (m, i) {
+      if (m.muet) return '';
+      var t = m.picto && Traduction.mot(m.picto);
+      return t ? sansSujetDouble(t, m, motAvant(i), code) : m.mot;
     });
-    var texte = mots.join(' ');
+    var texte = mots.filter(Boolean).join(' ') || texteDuMessage();
 
     $('bandeau-langue').textContent = inf ? inf.nom : code;
     var t = $('bandeau-texte');
@@ -395,6 +439,14 @@
     if (pile.length > 1) { pile.pop(); afficher(); }
   }
 
+  /* Le clavier se pose par-dessus la planche en cours : le même bouton
+     l'ouvre et le referme, et l'on retrouve sa planche. */
+  function basculerClavier() {
+    if (courant().clavier) { remonter(); return; }
+    pile.push({ titre: 'Clavier', cases: [], clavier: true });
+    afficher();
+  }
+
   function rentrer() {
     pile = [Tableaux.accueil];
     afficher();
@@ -418,6 +470,14 @@
   function afficher() {
     var tab = courant();
     if (tab.perso) tab.cases = casesPerso();
+
+    var auClavier = !!tab.clavier;
+    document.body.classList.toggle('ecriture', auClavier);
+    $('btn-clavier').classList.toggle('actif', auClavier);
+    $('btn-clavier').setAttribute('aria-pressed', auClavier ? 'true' : 'false');
+    elGrille.hidden = auClavier;
+    if (auClavier) Clavier.ouvrir(); else Clavier.fermer();
+    majActions();
 
     // une planche dense montre plus de mots à la fois (voir tableaux.js)
     if (tab.dense) elGrille.dataset.dense = 'oui';
@@ -866,6 +926,15 @@
     $('trad-etiquettes').checked = Traduction.traduireEtiquettes();
     majBoutonLangue();
 
+    $('ordre-lettres').value = lire('clavier', 'azerty') === 'abc' ? 'abc' : 'azerty';
+    Clavier.ordre($('ordre-lettres').value);
+    Clavier.installer({
+      phrase: function () { return phrase; },
+      poser: poserEcrit,
+      changement: majActions,
+      etiquettes: chargerEtiquettesVisibles
+    });
+
     // La planche de départ ne change ni la maison ni les mots du message.
     pile = [Tableaux.accueil];
     var base = Tableaux.accueil.cases.find(function (c) { return c.dense; });
@@ -878,6 +947,7 @@
     $('montrer').addEventListener('close', function () { $('message-grand').textContent = ''; });
     $('btn-dire').addEventListener('click', function () {
       Voix.debloquer();
+      Clavier.valider(true);
       if (!phrase.length) return;
       var b = $('btn-dire');
       var texte = texteDuMessage();
@@ -895,6 +965,7 @@
     $('btn-valider-corriger').addEventListener('click', enregistrerCorrections);
 
     $('btn-retirer').addEventListener('click', function () {
+      if (Clavier.enCours()) { Clavier.vider(); return; }   // d'abord le mot en cours
       phrase.pop();
       dessinerPhrase();
     });
@@ -902,6 +973,7 @@
     $('btn-vider').addEventListener('click', function () {
       Voix.taire();
       phrase = [];
+      Clavier.vider();
       dessinerPhrase();
     });
 
@@ -910,6 +982,16 @@
     $('btn-accueil').addEventListener('click', function () {
       Voix.debloquer();
       rentrer();
+    });
+
+    $('btn-clavier').addEventListener('click', function () {
+      Voix.debloquer();
+      basculerClavier();
+    });
+
+    $('ordre-lettres').addEventListener('change', function (e) {
+      Clavier.ordre(e.target.value);
+      ecrire('clavier', e.target.value);
     });
 
     $('btn-ouvrir-reglages').addEventListener('click', function () {
@@ -1053,6 +1135,7 @@
     // ---- clavier ----
     document.addEventListener('keydown', function (e) {
       if (document.querySelector('dialog[open]') || e.target.matches('input, select, textarea')) return;
+      if (courant().clavier && Clavier.touche(e)) return;
       if (e.key === 'Escape' && pile.length > 1) { remonter(); e.preventDefault(); }
       if (e.key === 'Backspace') { phrase.pop(); dessinerPhrase(); e.preventDefault(); }
       if (e.key === 'Enter' && e.ctrlKey) { ($('btn-dire').hidden ? $('btn-montrer') : $('btn-dire')).click(); e.preventDefault(); }
