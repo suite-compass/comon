@@ -994,6 +994,9 @@
       ecrire('clavier', e.target.value);
     });
 
+    /* Pas de haut-parleur dans l'en-tête, contrairement aux autres
+       applications : ici la voix parle à la place de la personne. */
+    Reperes.verrou({ bouton: $('btn-ouvrir-reglages'), cle: 'comon.verrou' });
     $('btn-ouvrir-reglages').addEventListener('click', function () {
       remplirVoix();
       $('reglages').showModal();

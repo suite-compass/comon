@@ -77,12 +77,16 @@ habituelles valent pour les voix en ligne, voir **Vie privée**.
 
 ## Réglages
 
-La roue dentée ouvre trois rubriques repliables, comme dans Time'On.
+Le bouton **Réglages** ouvre quatre rubriques repliables. Son dessin est le même
+dans toute la suite.
 
 - **Voix et lecture** regroupe le choix de la voix, sa vitesse, la lecture au
   toucher, le test et les conseils si tu n'entends rien.
 - **Affichage et confort** permet de choisir la planche de départ, la taille
   des images et le confort visuel.
+- **Verrou** évite de quitter Com'On ou de changer les réglages sans le
+  vouloir. Le bouton devient un cadenas : garder le doigt dessus déverrouille.
+  Toutes les images et la voix restent accessibles.
 - **Vie privée** explique ce qui reste dans le navigateur et les cas où un
   service externe intervient.
 
@@ -222,6 +226,7 @@ Pour trouver le numéro d'un pictogramme : chercher le mot sur
 | `js/clavier.js` | le clavier : les touches et l'affichage |
 | `js/mots.js` | trouver le bon dessin pour un mot écrit |
 | `js/mots-fr.js` | la liste des mots français d'ARASAAC, chargée quand on ouvre le clavier |
+| `reperes.css`, `js/reperes.js` | le cadenas, identique dans la suite |
 | `js/app.js` | l'assemblage |
 
 ## Pictogrammes
