@@ -180,7 +180,7 @@
     c('la musique', 24795, 'nom'),
     c('la télé', 25498, 'nom'),
     c('dehors', 5475, 'nom'),
-    c('une pause', 27339, 'nom'),
+    c('une pause', 24503, 'nom'),
     c('un jeu vidéo', 21945, 'nom'),
     c('la tablette', 28099, 'nom'),   /* 9165 dessine un ordinateur portable */
     c("l'ordinateur", 2487, 'nom'),
@@ -336,7 +336,7 @@
     c('aller aux toilettes', 2430, 'nom', TOILETTES),
     c('jouer', 2439, 'verbe', ACTIVITES),
     c('aller', 2432, 'verbe', LIEUX),
-    c('une pause', 27339, 'nom'),
+    c('une pause', 24503, 'nom'),
     c('la musique', 24795, 'nom'),
     c('la télé', 25498, 'nom'),
     c('dormir', 2369, 'verbe'),
